@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -34,29 +33,303 @@
   }
 }
 </script>
+<meta name="theme-color" content="#050b1f" />
+<link rel="preload" as="image" href="./assets/s-home.webp" fetchpriority="high" />
+<link rel="preload" as="image" href="./assets/s-planning.webp" />
+<link rel="preload" as="image" href="./assets/s-spending.webp" />
+<link rel="apple-touch-icon" href="./assets/icon.webp" />
+<meta name="apple-itunes-app" content="app-id=6761980234" />
+<script>document.documentElement.className='js'</script>
 <style>
-*{box-sizing:border-box}
-body{
-margin:0;
-font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;
-background:#f7fbff;
-color:#0f172a;
-}
-html{
-scroll-behavior:smooth;
-}
-/* Fit small screens: the app sets 380px minimums inline, which overflows phones narrower than ~430px */
-[style*="min-width: 380px"]{min-width:min(380px,100%)!important}
-[style*="minmax(380px"]{grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))!important}
-[style*="minmax(340px"]{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))!important}
-[style*="minmax(360px"]{grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr))!important}
-[style*="min-width: 320px"]{min-width:min(320px,100%)!important}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+:root{--ink:#0b1533;--mute:#55617f;--blue:#005fff;--night:#050b1f;--paper:#f6f8fd;--line:#e6eaf5}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+img,video{max-width:100%;display:block}
+img{height:auto}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #4f9bff;outline-offset:3px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+h1,h2,h3{line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,54px);font-weight:800}
+h3{font-size:clamp(23px,2.4vw,32px);font-weight:750}
+.lead{color:var(--mute);font-size:clamp(16px,1.5vw,18.5px);text-wrap:pretty}
+.grad{background:linear-gradient(90deg,#3d8bff,#27d3ae);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{display:inline-block;flex:none;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-radius:99px;padding:3px 10px;color:var(--blue);background:#e8f0ff}
+.pro{color:#8a5a00;background:#fff0c9}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:none;color:var(--c,#005fff);background:var(--bg,#e8f0ff)}
+.title{display:flex;align-items:center;gap:13px}
+.title h3{flex:1;min-width:0}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 16px/1 inherit;font-family:inherit;border:0;border-radius:99px;padding:17px 28px;cursor:pointer;transition:transform .2s,background-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:18px;height:18px;fill:currentColor;flex:none}
+.primary{background:#fff;color:var(--ink);box-shadow:0 10px 30px rgba(0,95,255,.35)}
+.ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22)}
+.solid{background:var(--blue);color:#fff}
+header{position:fixed;inset:0 0 auto;z-index:50;color:#fff;transition:background-color .2s,color .2s}
+header.stuck{background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:21px;letter-spacing:-.02em}
+.brand img{width:36px;height:36px;border-radius:9px}
+.links{display:flex;align-items:center;gap:28px;font-size:15px;font-weight:550}
+.links .btn{padding:12px 22px;font-size:14.5px}
+header:not(.stuck) .links .btn{background:#fff;color:var(--ink);box-shadow:none}
+@media(max-width:720px){.links a:not(.btn){display:none}}
+.dark{color:#fff;position:relative;overflow:hidden;background:radial-gradient(60% 55% at 78% 36%,rgba(0,95,255,.62),transparent 70%),radial-gradient(45% 45% at 4% 92%,rgba(39,211,174,.2),transparent 70%),radial-gradient(45% 40% at 38% 0,rgba(106,61,255,.26),transparent 70%),var(--night)}
+.dark .lead{color:#b4c1e6}
+.hero{padding:140px 0 84px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(44px,6.4vw,82px);font-weight:850}
+.hero .lead{margin:26px 0 34px;max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;list-style:none;font-size:14.5px;color:#cbd5f5}
+.facts li::before{content:"✓";color:#5ee6c3;font-weight:800;margin-right:8px}
+.phone{background:#05060a;border-radius:16.5% / 7.6%;padding:2.6%;box-shadow:0 0 0 2px #8d93a8,0 0 0 5px #2b2f3d,0 30px 60px rgba(0,6,40,.4)}
+.phone img{width:100%;aspect-ratio:660/1435;border-radius:14% / 6.4%}
+.trio{position:relative;height:640px}
+.trio .phone{position:absolute;width:262px;top:56px;left:50%;margin-left:-131px}
+.trio .l{transform:translateX(-160px) translateY(40px) rotate(-8deg) scale(.88)}
+.trio .r{transform:translateX(160px) translateY(40px) rotate(8deg) scale(.88)}
+.trio .c{z-index:2;width:290px;margin-left:-145px;top:10px}
+.toast{position:absolute;z-index:3;background:#fff;color:var(--ink);border-radius:18px;padding:12px 18px;font-size:14px;font-weight:600;box-shadow:0 18px 40px rgba(0,6,40,.4)}
+.toast b{display:block;font-size:19px;letter-spacing:-.02em}
+.t1{left:0;bottom:120px}.t2{right:0;top:92px}
+@media(max-width:940px){.hero .wrap{grid-template-columns:1fr;text-align:center}.hero .lead{margin-inline:auto}.cta,.facts{justify-content:center}}
+@media(max-width:560px){.hero{padding-top:112px}.trio{height:470px}.trio .phone{width:180px;margin-left:-90px}.trio .c{width:208px;margin-left:-104px}.trio .l{transform:translateX(-90px) translateY(32px) rotate(-8deg) scale(.88)}.trio .r{transform:translateX(90px) translateY(32px) rotate(8deg) scale(.88)}.toast{font-size:12px;padding:9px 13px}.toast b{font-size:15px}.t1{bottom:40px}.t2{top:54px}}
+section{padding:104px 0}
+@media(max-width:720px){section{padding:68px 0}}
+.head{text-align:center;max-width:760px;margin:0 auto 52px}
+.head h2{margin-bottom:14px}
+/* video */
+.tour{background:var(--night);color:#fff;padding:80px 0}
+.tour .head{margin-bottom:32px}.tour .lead{color:#b4c1e6}
+.screen{margin-inline:auto;width:min(100%,(100vh - 150px) * 16 / 9);aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 40px 90px rgba(0,95,255,.3);scroll-margin:0}
+.screen video{width:100%;height:100%;object-fit:cover}
+/* feature showcase */
+.show{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.panel{position:relative;overflow:hidden;border-radius:36px;padding:48px;background:var(--p)}
+.panel.full{grid-column:1/-1;display:grid;grid-template-columns:.85fr 1.15fr;gap:30px;align-items:center}
+.panel .title{margin-bottom:16px}
+.points{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.points li{background:#fff;color:var(--ink);border-radius:99px;padding:8px 16px;font-size:14px;font-weight:600;box-shadow:0 2px 8px rgba(11,21,51,.07)}
+.zoom{display:block;border-radius:22px;background:#fff;box-shadow:0 22px 50px rgba(11,21,51,.18)}
+.collage{position:relative;height:590px}
+.collage>*{position:absolute}
+.collage .phone{width:250px;left:50%;top:20px;margin-left:-125px}
+.collage .a{width:330px;left:-6px;top:52px}
+.collage .b{width:300px;right:-6px;top:250px}
+.collage .c{width:320px;left:14px;bottom:8px}
+.stack{display:grid;gap:14px;margin-top:38px}
+.stack .zoom:nth-child(1){transform:rotate(-2deg)}
+.stack .zoom:nth-child(2){transform:rotate(1.5deg);margin-inline:14px -8px}
+.stack .zoom:nth-child(3){transform:rotate(-1deg)}
+.ring{margin:38px auto 0;max-width:350px}
+.ring img{width:100%;filter:drop-shadow(0 20px 30px rgba(11,21,51,.16))}
+.ring .zoom,.ring>img{border-radius:50%;box-shadow:none}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:24px;list-style:none;font-size:13.5px;font-weight:650}
+.legend li{background:#fff;border-radius:99px;padding:7px 14px}
+.legend li::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--d);margin-right:8px}
+.panel.night{--p:radial-gradient(70% 80% at 85% 20%,rgba(0,95,255,.6),transparent 70%),#0a1330;color:#fff}
+.night .lead{color:#b4c1e6}
+.forecast{position:relative;padding-bottom:84px}
+.forecast .chart{width:100%}
+.forecast .bal{position:absolute;right:-8px;bottom:0;width:min(370px,78%)}
+@media(max-width:980px){.panel.full{grid-template-columns:1fr}.show{grid-template-columns:1fr}.panel{padding:30px 22px;border-radius:28px}}
+@media(max-width:640px){.collage{height:auto;display:grid;gap:14px;margin-top:8px}.collage>*{position:static;width:100%!important;margin:0}.collage .phone{display:none}.forecast{padding-bottom:0}.forecast .bal{position:static;width:100%;margin-top:14px}}
+/* cards */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.card{grid-column:span 2;background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.card h3{font-size:19px;letter-spacing:-.02em;line-height:1.25}
+.card p{color:var(--mute);font-size:15.5px}
+.wide{grid-column:span 3}
+.says{margin-block:auto;padding-block:8px;display:grid;gap:10px;justify-items:start}
+.say{background:var(--night);color:#fff;border-radius:20px 20px 20px 4px;padding:13px 18px;font-weight:600;font-size:15px}
+.says .alt{background:#eef2ff;color:var(--ink);border-radius:20px 20px 4px 20px;justify-self:end}
+.shot{margin-top:auto;width:100%;border-radius:18px;border:1px solid var(--line)}
+@media(max-width:940px){.card,.wide{grid-column:span 3}}
+@media(max-width:640px){.card,.wide{grid-column:span 6}}
+/* plans */
+.compare{max-width:900px;margin-inline:auto;border-collapse:separate;border-spacing:0;width:100%;font-size:16px}
+.compare th,.compare td{padding:17px 20px;border-bottom:1px solid var(--line);text-align:center;background:#fff}
+.compare th:first-child{text-align:left;font-weight:550}
+.compare thead th{font-size:22px;font-weight:800;padding-block:26px;vertical-align:bottom}
+.compare thead small{display:block;font-size:13px;font-weight:550;color:var(--mute)}
+.compare thead th:first-child{border-radius:26px 0 0 0;font-size:16px;color:var(--mute)}
+.compare thead th:last-child{border-radius:0 26px 0 0}
+.compare tbody tr:last-child>*{border-bottom:0}
+.compare tbody tr:last-child th{border-radius:0 0 0 26px}
+.compare tbody tr:last-child td:last-child{border-radius:0 0 26px 0}
+.compare td:last-child,.compare thead th:last-child{background:var(--night);color:#fff;border-color:#1b2547}
+.compare thead th:last-child small{color:#b4c1e6}
+.yes{color:#12a989;font-weight:800;font-size:19px}.no{color:#b6bdd0}
+@media(max-width:560px){.compare{font-size:14px}.compare th,.compare td{padding:13px 10px}.compare thead th{font-size:18px}}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;counter-reset:s}
+.step{counter-increment:s;position:relative}
+.step .title{gap:14px;margin-bottom:10px}
+.step .title::before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;flex:none;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;box-shadow:0 0 0 7px #e3ecff}
+.step h3{font-size:21px;flex:none}
+.step:not(:last-child) .title::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#c9d8ff,transparent);margin-right:-20px}
+.step p{color:var(--mute);padding-left:60px}
+@media(max-width:820px){.steps{grid-template-columns:1fr;gap:26px}.step .title::after{display:none}}
+/* faq */
+.faqwrap{display:grid;grid-template-columns:.75fr 1.25fr;gap:64px;align-items:start}
+.faqside{position:sticky;top:104px}
+.faqside .lead{margin:16px 0 26px}
+.faqside a{display:inline-flex;align-items:center;gap:10px;font-weight:650;color:var(--blue)}
+.faq{counter-reset:q;border-top:2px solid var(--ink)}
+details{counter-increment:q;border-bottom:1px solid #d8deee}
+summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:44px 1fr 34px;gap:12px;align-items:center;padding:22px 0}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"0" counter(q);font-weight:700;font-size:14px;color:#9aa5c3;font-variant-numeric:tabular-nums}
+summary h3{font-size:18px;letter-spacing:-.01em;line-height:1.4}
+summary::after{content:"+";display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #cfd7ec;font-size:21px;line-height:1;color:var(--blue)}
+details[open] summary::before{color:var(--blue)}
+details[open] summary::after{content:"−";background:var(--blue);border-color:var(--blue);color:#fff}
+details p{color:var(--mute);padding:0 46px 24px 56px}
+@media(max-width:860px){.faqwrap{grid-template-columns:1fr;gap:34px}.faqside{position:static}details p{padding-inline:56px 0}}
+/* closing */
+.final{padding:30px 0 90px}
+.banner{border-radius:40px;padding:64px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.banner .icon{width:76px;height:76px;border-radius:19px;margin-bottom:26px}
+.banner .lead{max-width:480px;margin:16px 0 30px}
+.qr{background:#fff;color:var(--ink);border-radius:26px;padding:22px 22px 14px;font-size:13px;font-weight:650;text-align:center}
+.qr img{width:170px;height:170px;margin-bottom:10px}
+@media(max-width:760px){.banner{grid-template-columns:1fr;padding:40px 24px;border-radius:30px;text-align:center}.banner .icon,.banner .lead{margin-inline:auto}.banner .cta{justify-content:center}.qr{display:none}}
+footer{background:var(--night);color:#93a0c4;padding:64px 0 36px;font-size:14.5px}
+.cols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:34px}
+.cols .brand{color:#fff;margin-bottom:14px}
+.cols h4{color:#fff;font-size:14px;margin-bottom:12px}
+.cols .list{display:grid;gap:10px;justify-items:start}
+footer a:hover{color:#fff}
+.copy{border-top:1px solid rgba(255,255,255,.1);margin-top:44px;padding-top:24px}
+@media(max-width:700px){.cols{grid-template-columns:1fr 1fr}.cols>div:first-child{grid-column:1/-1}}
+.js .rise{opacity:0;transform:translateY(16px);transition:opacity .45s ease-out,transform .45s ease-out}
+.js .rise.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.js .rise{opacity:1;transform:none}}
 </style>
-  <script type="module" crossorigin src="./assets/main-QfgoPooo.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/main-4VuDRX7U.css">
 </head>
 <body>
-<div id="root"></div>
+<header id="top"><nav class="wrap" aria-label="Main">
+<a class="brand" href="#top"><img src="./assets/icon.webp" alt="" width="36" height="36">Spendlio</a>
+<div class="links"><a href="#features">Features</a><a href="#pricing">Premium</a><a href="#faq">FAQ</a><a class="btn solid" href="https://apps.apple.com/us/app/spendlio-expense-tracker/id6761980234" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>Download</a></div>
+</nav></header>
+<main>
+<section class="hero dark">
+<div class="wrap">
+<div>
+<h1>Track your money <span class="grad">without the hassle.</span></h1>
+<p class="lead">Spendlio is the expense tracker and bill planner for iPhone. See every account, know what is due and look ahead at your balance.</p>
+<div class="cta"><a class="btn primary" href="https://apps.apple.com/us/app/spendlio-expense-tracker/id6761980234" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>Download on App Store</a><button class="btn ghost" type="button" id="demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>Watch Demo</button></div>
+<ul class="facts"><li>Free to start</li><li>No sign-up</li><li>Works offline</li></ul>
+</div>
+<div class="trio" id="trio">
+<div class="phone l"><img src="./assets/s-planning.webp" width="660" height="1435" alt="Planned bills with due dates and overdue alerts"></div>
+<div class="phone c"><img src="./assets/s-home.webp" width="660" height="1435" alt="Spendlio dashboard with account balances and recent transactions"></div>
+<div class="phone r"><img src="./assets/s-spending.webp" width="660" height="1435" alt="Spending by category chart"></div>
+<div class="toast t1" aria-hidden="true">Net cash flow<b style="color:#0b9b74">+$ 3,518.2</b></div>
+<div class="toast t2" aria-hidden="true">Rent due tomorrow<b>$ 1,650.0</b></div>
+</div>
+</div>
+</section>
+
+<section class="tour" id="video">
+<div class="wrap">
+<div class="head"><h2>Spendlio in 35 seconds</h2><p class="lead">Your accounts, bills and forecast, in one short tour.</p></div>
+<div class="screen" id="screen"><video id="tour" controls playsinline preload="none" poster="./assets/tour-poster.webp"><source src="./assets/spendlio-tour.mp4" type="video/mp4"></video></div>
+</div>
+</section>
+
+<section id="features">
+<div class="wrap">
+<div class="head rise"><h2>Everything you need to manage money</h2><p class="lead">Built for people who want simple yet powerful financial tracking.</p></div>
+<div class="show">
+<article class="panel full rise" style="--p:linear-gradient(150deg,#e9f0ff,#d5e2ff)">
+<div><div class="title"><span class="ico" style="--c:#005fff;--bg:#fff"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.500" height="7.500" rx="2"/><rect x="13.500" y="3" width="7.500" height="7.500" rx="2"/><rect x="3" y="13.500" width="7.500" height="7.500" rx="2"/><rect x="13.500" y="13.500" width="7.500" height="7.500" rx="2"/></svg></span><h3>Know exactly where you stand</h3></div><p class="lead">Balances, recent transactions, top expenses, cash flow and your projected balance, the moment you open the app.</p><ul class="points"><li>Every account side by side</li><li>Arrange your widgets</li><li>Transfers between accounts</li></ul></div>
+<div class="collage"><div class="phone "><img src="./assets/s-home.webp" width="660" height="1435" alt="Spendlio dashboard" loading="lazy"></div><img class="zoom a" src="./assets/z-accounts.webp" width="760" height="397" alt="All accounts balance with income and expense" loading="lazy"><img class="zoom b" src="./assets/z-top.webp" width="760" height="478" alt="Top expenses this month" loading="lazy"><img class="zoom c" src="./assets/z-cash.webp" width="760" height="313" alt="Cash flow with net result" loading="lazy"></div>
+</article>
+<article class="panel rise" style="--p:linear-gradient(160deg,#fff4e2,#ffe6bd)">
+<div class="title"><span class="ico" style="--c:#b45f06;--bg:#fff"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4m-7.500 8 2.500 2.500 4.500-4.500"/></svg></span><h3>Bills never missed</h3></div><p class="lead">Add rent, salary or a subscription once. Spendlio keeps the calendar and reminds you.</p><ul class="points"><li>Daily to yearly</li><li>Overdue at a glance</li><li>Mark paid in one tap</li></ul>
+<div class="stack"><img class="zoom " src="./assets/z-electric.webp" width="760" height="246" alt="Electricity bill overdue by 7 days" loading="lazy"><img class="zoom " src="./assets/z-gym.webp" width="760" height="246" alt="Gym membership due monthly" loading="lazy"><img class="zoom " src="./assets/z-rent.webp" width="760" height="246" alt="Rent planned on the 2nd of each month" loading="lazy"></div>
+</article>
+<article class="panel rise" style="--p:linear-gradient(160deg,#ffedf5,#ffd6e8)">
+<div class="title"><span class="ico" style="--c:#c2256b;--bg:#fff"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15.500 3.700A9 9 0 0 1 20.300 8.500h-4.800z"/></svg></span><h3>See where money goes</h3></div><p class="lead">Clear charts turn a long list of purchases into an answer you can act on.</p><ul class="points"><li>By category and day</li><li>Filters and Saved Views</li></ul>
+<div class="ring"><img class="zoom " src="./assets/z-donut.webp" width="760" height="760" alt="Donut chart of spending by category" loading="lazy"></div>
+<ul class="legend"><li style="--d:#fdd7aa">Rent 69.9%</li><li style="--d:#fbcfe8">Groceries 16.1%</li><li style="--d:#fcd34d">Fuel 4.5%</li></ul>
+</article>
+<article class="panel full night rise">
+<div><div class="title"><span class="ico" style="--c:#fff;--bg:rgba(255,255,255,.14)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></svg></span><h3>See your balance before it happens</h3></div><p class="lead">Your planned transactions, and if you like your everyday habits, drawn as a forecast. <span class="tag pro">Premium</span></p><ul class="points"><li>Month, quarter or year</li><li>Realistic mode</li><li>Spot a tight week early</li></ul></div>
+<div class="forecast"><img class="zoom chart" src="./assets/z-chart.webp" width="760" height="528" alt="Balance forecast chart for the next quarter" loading="lazy"><img class="zoom bal" src="./assets/z-balance.webp" width="760" height="315" alt="Estimated balance at the end of March" loading="lazy"></div>
+</article>
+</div>
+<div class="bento" style="margin-top:22px">
+<article class="card rise wide"><div class="title"><span class="ico" style="--c:#6a3dff;--bg:#efe8ff"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg></span><h3>Just ask Siri</h3><span class="tag pro">Premium</span></div><p>Log an expense, check a balance or mark a bill as paid, hands-free.</p><div class="says"><div class="say">“Hey Siri, add an expense in Spendlio”</div><div class="say alt">“What is my balance?”</div><div class="say alt">“Mark my rent as paid”</div></div></article>
+<article class="card rise wide"><div class="title"><span class="ico" style="--c:#a56a00;--bg:#fff3cc"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><h3>Add it in seconds</h3></div><p>Your most used categories come first, with more than 200 to choose from or make your own.</p><img class="shot" src="./assets/categories.webp" width="660" height="385" alt="Most frequent categories first" loading="lazy"></article>
+<article class="card rise"><div class="title"><span class="ico" style="--c:#0b8a55;--bg:#e1f6e8"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8h10M7 12h10M7 16h6"/></svg></span><h3>Receipt scanning</h3><span class="tag pro">Premium</span></div><p>Snap a receipt and Spendlio fills in the details for you.</p></article>
+<article class="card rise"><div class="title"><span class="ico" style="--c:#005fff;--bg:#e8f0ff"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><h3>Private by design</h3></div><p>No account needed. Records stay on your iPhone, locked with Face ID or a PIN.</p></article>
+<article class="card rise"><div class="title"><span class="ico" style="--c:#0277b5;--bg:#e3f4ff"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 .4-9A6 6 0 0 0 6.2 9 5 5 0 0 0 7 19z"/><path d="M12 16v-5m-2.5 2.2L12 11l2.5 2.2"/></svg></span><h3>iCloud backup</h3><span class="tag pro">Premium</span></div><p>Back up automatically and restore on a new iPhone.</p></article>
+<article class="card rise"><div class="title"><span class="ico" style="--c:#c25610;--bg:#ffeadb"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14m-4-4 4 4-4 4M20 16H6m4-4-4 4 4 4"/></svg></span><h3>Import and export</h3><span class="tag pro">Premium</span></div><p>Take your history with you as a CSV file.</p></article>
+<article class="card rise"><div class="title"><span class="ico" style="--c:#c2256b;--bg:#fde7f0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m20 11-8.5 8.5a5 5 0 0 1-7-7L13 4a3.4 3.4 0 0 1 4.8 4.8l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4L14.500 7.500"/></svg></span><h3>Photos attached</h3></div><p>Keep the receipt or a picture with the entry it belongs to.</p></article>
+<article class="card rise"><div class="title"><span class="ico" style="--c:#37406b;--bg:#e9ebf5"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></span><h3>Light and dark</h3></div><p>A calm, readable design at any hour.</p></article>
+</div>
+</div>
+</section>
+
+<section id="pricing">
+<div class="wrap">
+<div class="head rise"><h2>Free to use. More when you want it.</h2><p class="lead">Try everything in Premium free for 7 days.</p></div>
+<table class="compare rise"><thead><tr><th scope="col">What you get</th><th scope="col">Free<small>Forever</small></th><th scope="col">Premium<small>7 days free</small></th></tr></thead><tbody><tr><th scope="row">Transactions</th><td>Unlimited</td><td>Unlimited</td></tr><tr><th scope="row">Accounts and wallets</th><td>Up to 3</td><td>Unlimited</td></tr><tr><th scope="row">Categories, icons and colours</th><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Spending charts and filters</th><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Bill planning and reminders</th><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Photos and receipts attached</th><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">PIN and Face ID lock</th><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Siri voice input</th><td><span class="no" aria-label="Not included">—</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Smart balance projections</th><td><span class="no" aria-label="Not included">—</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Receipt scanning</th><td><span class="no" aria-label="Not included">—</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">CSV import and export</th><td><span class="no" aria-label="Not included">—</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">iCloud backup and restore</th><td><span class="no" aria-label="Not included">—</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">No ads and priority support</th><td><span class="no" aria-label="Not included">—</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr></tbody></table>
+</div>
+</section>
+
+<section id="start">
+<div class="wrap">
+<div class="head rise"><h2>Start tracking in minutes</h2></div>
+<div class="steps">
+<div class="step rise"><div class="title"><h3>Download</h3></div><p>Get Spendlio from the App Store. No sign-up.</p></div>
+<div class="step rise"><div class="title"><h3>Set your currency</h3></div><p>Pick your base currency and add your first balance.</p></div>
+<div class="step rise"><div class="title"><h3>Add as you go</h3></div><p>Tap the plus button or ask Siri. Your charts update themselves.</p></div>
+</div>
+</div>
+</section>
+
+<section id="faq">
+<div class="wrap faqwrap">
+<div class="faqside"><h2>Questions, answered</h2><p class="lead">The things people ask before they download.</p><a href="mailto:spendlio.contact@gmail.com"><span class="ico" style="--c:#005fff;--bg:#e8f0ff"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span>Email support</a></div>
+<div class="faq"><details open><summary><h3>Is Spendlio free?</h3></summary><p>Yes. You can track unlimited transactions, manage up to 3 accounts, plan bills and see your spending charts for free. Premium adds the extras listed above.</p></details><details><summary><h3>What is included in the free trial?</h3></summary><p>Premium comes with a 7-day free trial: Siri voice input, unlimited accounts, receipt scanning, smart projections, CSV import and export, iCloud backup and no ads.</p></details><details><summary><h3>Can I cancel my subscription anytime?</h3></summary><p>Yes, cancel anytime from your App Store subscription settings. You keep Premium until the end of the billing period, then return to the free plan. Your data is not deleted.</p></details><details><summary><h3>How does voice input work?</h3></summary><p>Just ask Siri. Say “Hey Siri, add an expense in Spendlio” and it is logged without typing. You can also check balances and mark bills as paid.</p></details><details><summary><h3>Does Spendlio work offline?</h3></summary><p>Yes. Your records are stored on your iPhone, so you can add and review them without a connection. Backup, purchases and ads need the internet.</p></details><details><summary><h3>Is my data secure?</h3></summary><p>There is no account and no sign-up. Your financial records stay on your device, you can lock the app with Face ID or a PIN, and iCloud backup is your choice.</p></details><details><summary><h3>What are Planned Transactions?</h3></summary><p>Bills, rent, salary and anything else that repeats. Set them once, get reminded before the due date and mark them paid in one tap.</p></details><details><summary><h3>Can I transfer my data to a new phone?</h3></summary><p>Yes. Premium offers iCloud backup and restore, plus CSV export and import, so your history can move with you.</p></details></div>
+</div>
+</section>
+
+<section class="final">
+<div class="wrap"><div class="banner dark rise">
+<div><img class="icon" src="./assets/icon.webp" alt="Spendlio app icon" width="76" height="76" loading="lazy">
+<h2>Take control of your money</h2>
+<p class="lead">Download Spendlio today and start tracking expenses the smart way.</p>
+<div class="cta"><a class="btn primary" href="https://apps.apple.com/us/app/spendlio-expense-tracker/id6761980234" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>Download on App Store</a></div></div>
+<div class="qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=280x280&amp;data=https%3A%2F%2Fapps.apple.com%2Fus%2Fapp%2Fspendlio-expense-tracker%2Fid6761980234" alt="QR code for the App Store page" width="170" height="170" loading="lazy">Scan with your iPhone</div>
+</div></div>
+</section>
+</main>
+<footer><div class="wrap">
+<div class="cols">
+<div><a class="brand" href="#top"><img src="./assets/icon.webp" alt="" width="36" height="36">Spendlio</a><p>The private expense tracker and bill planner for iPhone.</p></div>
+<div><h4>Product</h4><div class="list"><a href="features.html" target="_blank">See All Features</a><a href="#pricing">Premium</a><a href="#faq">FAQ</a></div></div>
+<div><h4>Help and legal</h4><div class="list"><a href="mailto:spendlio.contact@gmail.com">Support</a><a href="./privacy">Privacy</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Terms</a></div></div>
+</div>
+<p class="copy">© Spendlio · by <a href="https://tboxsolutionz.com/">TBox Solutionz</a></p>
+</div></footer>
+<script>
+(function(){
+var h=document.getElementById('top'),on=function(){h.classList.toggle('stuck',scrollY>20)};addEventListener('scroll',on,{passive:true});on();
+var v=document.getElementById('tour');
+document.getElementById('demo').addEventListener('click',function(){document.getElementById('screen').scrollIntoView({block:'center'});v.play().catch(function(){})});
+var els=document.querySelectorAll('.rise');
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(list){list.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});
+els.forEach(function(e){io.observe(e)});
+})();
+</script>
 <script src="../js/spendlio-analytics.js" defer></script>
 </body>
 </html>
